@@ -1,0 +1,99 @@
+{
+  "sample_rate_hz": 1,
+  "recovery_seconds": 30,
+  "folds": {
+    "A": {
+      "normal_fit": [
+        "1aff04a28885"
+      ],
+      "normal_calibration": [
+        "16deeab54e7c"
+      ],
+      "normal_test": [
+        "7f4517a0beb2"
+      ],
+      "fault_fit": [
+        "b096f4763d3f",
+        "6a7236f931e1",
+        "32ad22a5d1e0",
+        "3c3997e68e00",
+        "5fd062f98f8f",
+        "91c42a357855",
+        "95f266703bce",
+        "ae436d6f8d20",
+        "d2429c965d0e",
+        "c3b61d8a7eee"
+      ],
+      "fault_test": [
+        "1a8a498ae388",
+        "d3f90b7d03ee",
+        "016f1f15ecd9",
+        "8b9719dd9845",
+        "e1cfe9215d49",
+        "ea128c84ef64"
+      ]
+    },
+    "B": {
+      "normal_fit": [
+        "7f4517a0beb2"
+      ],
+      "normal_calibration": [
+        "1aff04a28885"
+      ],
+      "normal_test": [
+        "16deeab54e7c"
+      ],
+      "fault_fit": [
+        "1a8a498ae388",
+        "6a7236f931e1",
+        "d3f90b7d03ee",
+        "3c3997e68e00",
+        "016f1f15ecd9",
+        "91c42a357855",
+        "8b9719dd9845",
+        "ae436d6f8d20",
+        "e1cfe9215d49",
+        "ea128c84ef64"
+      ],
+      "fault_test": [
+        "b096f4763d3f",
+        "32ad22a5d1e0",
+        "5fd062f98f8f",
+        "95f266703bce",
+        "d2429c965d0e",
+        "c3b61d8a7eee"
+      ]
+    },
+    "C": {
+      "normal_fit": [
+        "16deeab54e7c"
+      ],
+      "normal_calibration": [
+        "7f4517a0beb2"
+      ],
+      "normal_test": [
+        "1aff04a28885"
+      ],
+      "fault_fit": [
+        "1a8a498ae388",
+        "b096f4763d3f",
+        "d3f90b7d03ee",
+        "32ad22a5d1e0",
+        "016f1f15ecd9",
+        "5fd062f98f8f",
+        "8b9719dd9845",
+        "95f266703bce",
+        "e1cfe9215d49",
+        "d2429c965d0e",
+        "ea128c84ef64",
+        "c3b61d8a7eee"
+      ],
+      "fault_test": [
+        "6a7236f931e1",
+        "3c3997e68e00",
+        "91c42a357855",
+        "ae436d6f8d20"
+      ]
+    }
+  }
+}

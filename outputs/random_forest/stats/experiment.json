@@ -1,0 +1,21 @@
+{
+  "model": "random_forest_binary",
+  "score": "positive_class_probability",
+  "fit_roles": [
+    "normal_fit",
+    "fault_fit"
+  ],
+  "n_estimators": 300,
+  "min_samples_leaf": 5,
+  "class_weight": "balanced_subsample",
+  "random_state": 42,
+  "feature_set": "stats",
+  "folds": [
+    "A",
+    "B",
+    "C"
+  ],
+  "threshold_quantile": 0.99,
+  "prediction_rule": "score > threshold",
+  "pooled_average_precision": null
+}

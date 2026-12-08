@@ -1,0 +1,22 @@
+{
+  "feature_set": "stats",
+  "folds": [
+    "A",
+    "B",
+    "C"
+  ],
+  "retention_pct": [
+    100,
+    50,
+    25
+  ],
+  "sampling_seeds": [
+    42,
+    43,
+    44
+  ],
+  "random_forest_seed": 42,
+  "threshold_quantile": 0.99,
+  "sampling_unit": "one contiguous block per training run and anomaly stretch",
+  "metrics_std": "population standard deviation across sampling seeds"
+}

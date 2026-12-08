@@ -1,0 +1,17 @@
+{
+  "model": "isolation_forest",
+  "score": "negative_score_samples",
+  "n_estimators": 300,
+  "max_samples_limit": 256,
+  "contamination": "auto",
+  "random_state": 42,
+  "feature_set": "stats",
+  "folds": [
+    "A",
+    "B",
+    "C"
+  ],
+  "threshold_quantile": 0.99,
+  "prediction_rule": "score > threshold",
+  "pooled_average_precision": null
+}

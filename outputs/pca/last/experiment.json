@@ -1,0 +1,14 @@
+{
+  "model": "pca_reconstruction_error",
+  "explained_variance_target": 0.95,
+  "score": "sum_squared_standardized_residuals",
+  "feature_set": "last",
+  "folds": [
+    "A",
+    "B",
+    "C"
+  ],
+  "threshold_quantile": 0.99,
+  "prediction_rule": "score > threshold",
+  "pooled_average_precision": null
+}

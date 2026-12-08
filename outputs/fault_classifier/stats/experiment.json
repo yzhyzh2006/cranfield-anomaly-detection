@@ -1,0 +1,14 @@
+{
+  "feature_set": "stats",
+  "folds": [
+    "A",
+    "B",
+    "C"
+  ],
+  "training": "pure anomaly windows from fault_fit",
+  "macro_f1_classes": "fault classes with true test support",
+  "detection_predictions": "D:/\u6570\u636e\u6316\u6398/\u7efc\u5408\u5b9e\u8df5/cranfield-anomaly-detection/outputs/random_forest/stats/predictions.csv",
+  "alarm_open_windows": 2,
+  "alarm_close_windows": 2,
+  "diagnosis_min_top_two_margin": 0.15
+}

@@ -1,0 +1,16 @@
+﻿fold,role,runs,windows,normal,anomaly,mixed,recovery
+A,normal_fit,1,2635,2635,0,0,0
+A,normal_calibration,1,1960,1960,0,0,0
+A,normal_test,1,2069,2069,0,0,0
+A,fault_fit,10,11205,3263,7763,66,113
+A,fault_test,6,7297,2738,4448,40,71
+B,normal_fit,1,2069,2069,0,0,0
+B,normal_calibration,1,2635,2635,0,0,0
+B,normal_test,1,1960,1960,0,0,0
+B,fault_fit,10,11709,3684,7849,60,116
+B,fault_test,6,6793,2317,4362,46,68
+C,normal_fit,1,1960,1960,0,0,0
+C,normal_calibration,1,2069,2069,0,0,0
+C,normal_test,1,2635,2635,0,0,0
+C,fault_fit,12,14090,5055,8810,86,139
+C,fault_test,4,4412,946,3401,20,45
