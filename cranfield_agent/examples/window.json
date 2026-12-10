@@ -1,0 +1,33 @@
+{
+  "run_id": "run_017",
+  "window_end_s": 245.0,
+  "scores": {"rf": 0.82, "pca": 4.91, "isolation_forest": 0.37},
+  "thresholds": {"rf": 0.65, "pca": 4.4, "isolation_forest": 0.42},
+  "pca_residual_by_channel": {"PT401_pressure": 3.1, "FT201_air_flow": 0.8},
+  "standardized_deviation_by_channel": {"PT401_pressure": 2.7, "FT201_air_flow": 0.4},
+  "channel_units": {"PT401_pressure": "kPa", "FT201_air_flow": "kg/s"},
+  "fault_candidates": [
+    {"fault_type": "F3", "score": 0.64},
+    {"fault_type": "F1", "score": 0.21},
+    {"fault_type": "F2", "score": 0.08}
+  ],
+  "observations": [
+    {"time_s": 130.0, "scores": {"rf": 0.12, "pca": 2.2, "isolation_forest": 0.28}, "thresholds": {"rf": 0.65, "pca": 4.4, "isolation_forest": 0.42}},
+    {"time_s": 185.0, "scores": {"rf": 0.22, "pca": 3.0, "isolation_forest": 0.31}, "thresholds": {"rf": 0.65, "pca": 4.4, "isolation_forest": 0.42}},
+    {
+      "time_s": 245.0,
+      "scores": {"rf": 0.82, "pca": 4.91, "isolation_forest": 0.37},
+      "thresholds": {"rf": 0.65, "pca": 4.4, "isolation_forest": 0.42},
+      "pca_residual_by_channel": {"PT401_pressure": 3.1, "FT201_air_flow": 0.8},
+      "standardized_deviation_by_channel": {"PT401_pressure": 2.7, "FT201_air_flow": 0.4},
+      "fault_candidates": [{"fault_type": "F3", "score": 0.64}, {"fault_type": "F1", "score": 0.21}]
+    },
+    {"time_s": 250.0, "scores": {"rf": 0.01, "pca": 0.1, "isolation_forest": 0.01}, "thresholds": {"rf": 0.65, "pca": 4.4, "isolation_forest": 0.42}}
+  ],
+  "signal_points": [
+    {"time_s": 220.0, "channels": {"PT401_pressure": {"value": 161.2, "unit": "kPa"}}},
+    {"time_s": 230.0, "channels": {"PT401_pressure": {"value": 162.1, "unit": "kPa"}}},
+    {"time_s": 245.0, "channels": {"PT401_pressure": {"value": 168.9, "unit": "kPa"}}},
+    {"time_s": 250.0, "channels": {"PT401_pressure": {"value": 161.4, "unit": "kPa"}}}
+  ]
+}
