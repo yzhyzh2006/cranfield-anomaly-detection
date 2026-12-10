@@ -101,13 +101,15 @@ class ToolCallingAgent:
         timeout_s: float = 30,
         max_tool_calls: int = 4,
     ):
-        self.api_key = api_key or os.getenv("DEEPSEEK_API_KEY") or os.getenv("OPENAI_API_KEY", "")
+        self.api_key = api_key if api_key is not None else (
+            os.getenv("DEEPSEEK_API_KEY") or os.getenv("OPENAI_API_KEY", "")
+        )
         self.base_url = (
             base_url or os.getenv("DEEPSEEK_BASE_URL") or os.getenv("OPENAI_BASE_URL")
             or "https://api.deepseek.com"
         ).rstrip("/")
-        self.model = (
-            model or os.getenv("DEEPSEEK_MODEL") or os.getenv("OPENAI_MODEL") or "deepseek-chat"
+        self.model = model if model is not None else (
+            os.getenv("DEEPSEEK_MODEL") or os.getenv("OPENAI_MODEL") or "deepseek-chat"
         )
         self.timeout_s = timeout_s
         self.max_tool_calls = min(4, max(1, max_tool_calls))

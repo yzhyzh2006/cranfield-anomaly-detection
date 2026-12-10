@@ -1,0 +1,3347 @@
+{
+  "cached_replay": {
+    "source_log": "outputs\\agent\\v8-smoke\\windows.jsonl",
+    "new_api_requests": 0,
+    "alarm_policy_source": "legacy_v8_default_verified",
+    "source_api_usage": {
+      "prompt_tokens": 5585448,
+      "completion_tokens": 157975,
+      "total_tokens": 5743423,
+      "cached_prompt_tokens": 2491776,
+      "provider_models_seen": {
+        "deepseek-flash": 783
+      },
+      "note": "Aggregated from each request when returned by the provider; costs depend on model and cache pricing."
+    },
+    "source_successful_api_episodes": 338
+  },
+  "n_windows": 25166,
+  "alarm_policy": {
+    "positive_windows_to_open": 2,
+    "negative_windows_to_clear": 2,
+    "window_stride_seconds": 5
+  },
+  "event_evaluation": {
+    "source": "prepared/events.csv and prepared/runs.csv",
+    "interval_convention": "[start_index, end_index_exclusive)",
+    "normal_exposure": "normal sample counts for all replayed runs"
+  },
+  "metrics": {
+    "window": {
+      "fixed_rule": {
+        "n": 24876,
+        "tp": 5055,
+        "fp": 335,
+        "fn": 7156,
+        "tn": 12330,
+        "accuracy": 0.698866377231066,
+        "precision": 0.937847866419295,
+        "recall": 0.4139710097453116,
+        "f1": 0.5743991818646668
+      },
+      "agent": {
+        "n": 24876,
+        "tp": 7363,
+        "fp": 1564,
+        "fn": 4848,
+        "tn": 11101,
+        "accuracy": 0.7422415179289275,
+        "precision": 0.8248011650050409,
+        "recall": 0.6029809188436656,
+        "f1": 0.6966600435235122
+      }
+    },
+    "event": {
+      "fixed_rule": {
+        "true_events": 19,
+        "alarm_events": 105,
+        "matched_events": 15,
+        "false_alarm_events": 46,
+        "duplicate_alert_events": 42,
+        "unmatched_unknown_windows": 2,
+        "missed_events": 4,
+        "event_precision": 0.14563106796116504,
+        "event_precision_including_unknown": 0.14285714285714285,
+        "event_precision_after_in_event_dedup": 0.2459016393442623,
+        "event_recall": 0.7894736842105263,
+        "median_detection_delay_s": 546.0,
+        "false_alarms_per_normal_hour": 2.576389321052959,
+        "normal_hours_evaluated": 17.854444444444443
+      },
+      "agent": {
+        "true_events": 19,
+        "alarm_events": 115,
+        "matched_events": 19,
+        "false_alarm_events": 57,
+        "duplicate_alert_events": 37,
+        "unmatched_unknown_windows": 2,
+        "missed_events": 0,
+        "event_precision": 0.168141592920354,
+        "event_precision_including_unknown": 0.16521739130434782,
+        "event_precision_after_in_event_dedup": 0.25,
+        "event_recall": 1.0,
+        "median_detection_delay_s": 359.0,
+        "false_alarms_per_normal_hour": 3.1924824195656236,
+        "normal_hours_evaluated": 17.854444444444443
+      }
+    }
+  },
+  "local_expert_metrics": {
+    "window": {
+      "fixed_rule": {
+        "n": 24876,
+        "tp": 5055,
+        "fp": 335,
+        "fn": 7156,
+        "tn": 12330,
+        "accuracy": 0.698866377231066,
+        "precision": 0.937847866419295,
+        "recall": 0.4139710097453116,
+        "f1": 0.5743991818646668
+      },
+      "agent": {
+        "n": 24876,
+        "tp": 7350,
+        "fp": 1557,
+        "fn": 4861,
+        "tn": 11108,
+        "accuracy": 0.7420003215951118,
+        "precision": 0.8251936679016504,
+        "recall": 0.6019163049709279,
+        "f1": 0.6960886447580263
+      }
+    },
+    "event": {
+      "fixed_rule": {
+        "true_events": 19,
+        "alarm_events": 105,
+        "matched_events": 15,
+        "false_alarm_events": 46,
+        "duplicate_alert_events": 42,
+        "unmatched_unknown_windows": 2,
+        "missed_events": 4,
+        "event_precision": 0.14563106796116504,
+        "event_precision_including_unknown": 0.14285714285714285,
+        "event_precision_after_in_event_dedup": 0.2459016393442623,
+        "event_recall": 0.7894736842105263,
+        "median_detection_delay_s": 546.0,
+        "false_alarms_per_normal_hour": 2.576389321052959,
+        "normal_hours_evaluated": 17.854444444444443
+      },
+      "agent": {
+        "true_events": 19,
+        "alarm_events": 95,
+        "matched_events": 19,
+        "false_alarm_events": 50,
+        "duplicate_alert_events": 24,
+        "unmatched_unknown_windows": 2,
+        "missed_events": 0,
+        "event_precision": 0.20430107526881722,
+        "event_precision_including_unknown": 0.2,
+        "event_precision_after_in_event_dedup": 0.2753623188405797,
+        "event_recall": 1.0,
+        "median_detection_delay_s": 449.0,
+        "false_alarms_per_normal_hour": 2.8004231750575643,
+        "normal_hours_evaluated": 17.854444444444443
+      }
+    }
+  },
+  "event_diagnosis": {
+    "agent_with_followup": {
+      "true_events": 19,
+      "detected_events": 19,
+      "uncertain_events": 2,
+      "incorrect_events": 2,
+      "correctly_diagnosed_events": 15,
+      "event_detection_recall": 1.0,
+      "end_to_end_diagnosis_rate": 0.7894736842105263,
+      "per_fault_type": {
+        "F1": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F2": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 1,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F3": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F4": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 3,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F5": {
+          "events": 5,
+          "detected": 5,
+          "correctly_diagnosed": 5,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F6": {
+          "events": 2,
+          "detected": 2,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 0,
+          "missed": 0
+        }
+      },
+      "diagnosis_smoothing_seconds": 0,
+      "diagnosis_update_delay_seconds": 0,
+      "details": [
+        {
+          "run_id": "1a8a498ae388",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3419,
+          "diagnosis_time_s": 3419.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": false,
+          "diagnosis": "F4",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "b096f4763d3f",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3074,
+          "diagnosis_time_s": 3084.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "6a7236f931e1",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3114,
+          "diagnosis_time_s": 3124.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "d3f90b7d03ee",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 5754,
+          "diagnosis_time_s": 5764.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "32ad22a5d1e0",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 2344,
+          "diagnosis_time_s": 2354.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F2",
+          "status": "correct"
+        },
+        {
+          "run_id": "3c3997e68e00",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 1859,
+          "diagnosis_time_s": 1859.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": false,
+          "diagnosis": "待确认",
+          "status": "uncertain"
+        },
+        {
+          "run_id": "016f1f15ecd9",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 1494,
+          "diagnosis_time_s": 1494.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": false,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "5fd062f98f8f",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 3109,
+          "diagnosis_time_s": 3109.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": false,
+          "diagnosis": "待确认",
+          "status": "uncertain"
+        },
+        {
+          "run_id": "91c42a357855",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 639,
+          "diagnosis_time_s": 639.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": false,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "8b9719dd9845",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1464,
+          "diagnosis_time_s": 1474.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "95f266703bce",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1299,
+          "diagnosis_time_s": 1309.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "ae436d6f8d20",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 599,
+          "diagnosis_time_s": 609.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 769,
+          "diagnosis_time_s": 779.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 1899,
+          "diagnosis_time_s": 1899.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": false,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 1684,
+          "diagnosis_time_s": 1694.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 7074,
+          "diagnosis_time_s": 7084.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 3,
+          "true_fault": "F5",
+          "alarm_index": 8114,
+          "diagnosis_time_s": 8124.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "ea128c84ef64",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": 1779,
+          "diagnosis_time_s": 1789.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F6",
+          "status": "correct"
+        },
+        {
+          "run_id": "c3b61d8a7eee",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": 1094,
+          "diagnosis_time_s": 1104.0,
+          "diagnosis_delay_s": 10.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F6",
+          "status": "correct"
+        }
+      ]
+    },
+    "fixed_rule": {
+      "true_events": 19,
+      "detected_events": 15,
+      "uncertain_events": 0,
+      "incorrect_events": 6,
+      "correctly_diagnosed_events": 9,
+      "event_detection_recall": 0.7894736842105263,
+      "end_to_end_diagnosis_rate": 0.47368421052631576,
+      "per_fault_type": {
+        "F1": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F2": {
+          "events": 3,
+          "detected": 1,
+          "correctly_diagnosed": 1,
+          "incorrect_type": 0,
+          "missed": 2
+        },
+        "F3": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F4": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F5": {
+          "events": 5,
+          "detected": 5,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 3,
+          "missed": 0
+        },
+        "F6": {
+          "events": 2,
+          "detected": 0,
+          "correctly_diagnosed": 0,
+          "incorrect_type": 0,
+          "missed": 2
+        }
+      },
+      "diagnosis_smoothing_seconds": 0,
+      "diagnosis_update_delay_seconds": 0,
+      "details": [
+        {
+          "run_id": "1a8a498ae388",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3419,
+          "diagnosis_time_s": 3419.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F2",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "b096f4763d3f",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3074,
+          "diagnosis_time_s": 3074.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "6a7236f931e1",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3114,
+          "diagnosis_time_s": 3114.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "d3f90b7d03ee",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 5874,
+          "diagnosis_time_s": 5874.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F2",
+          "status": "correct"
+        },
+        {
+          "run_id": "32ad22a5d1e0",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": null,
+          "diagnosis_time_s": null,
+          "diagnosis_delay_s": null,
+          "diagnosis_update_available": false,
+          "diagnosis": null,
+          "status": "missed"
+        },
+        {
+          "run_id": "3c3997e68e00",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": null,
+          "diagnosis_time_s": null,
+          "diagnosis_delay_s": null,
+          "diagnosis_update_available": false,
+          "diagnosis": null,
+          "status": "missed"
+        },
+        {
+          "run_id": "016f1f15ecd9",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 1869,
+          "diagnosis_time_s": 1869.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "5fd062f98f8f",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 4749,
+          "diagnosis_time_s": 4749.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F2",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "91c42a357855",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 1309,
+          "diagnosis_time_s": 1309.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "8b9719dd9845",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1499,
+          "diagnosis_time_s": 1499.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "95f266703bce",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1299,
+          "diagnosis_time_s": 1299.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "ae436d6f8d20",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 639,
+          "diagnosis_time_s": 639.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 769,
+          "diagnosis_time_s": 769.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 1899,
+          "diagnosis_time_s": 1899.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 1684,
+          "diagnosis_time_s": 1684.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 7074,
+          "diagnosis_time_s": 7074.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 3,
+          "true_fault": "F5",
+          "alarm_index": 8114,
+          "diagnosis_time_s": 8114.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "ea128c84ef64",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": null,
+          "diagnosis_time_s": null,
+          "diagnosis_delay_s": null,
+          "diagnosis_update_available": false,
+          "diagnosis": null,
+          "status": "missed"
+        },
+        {
+          "run_id": "c3b61d8a7eee",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": null,
+          "diagnosis_time_s": null,
+          "diagnosis_delay_s": null,
+          "diagnosis_update_available": false,
+          "diagnosis": null,
+          "status": "missed"
+        }
+      ]
+    },
+    "local_expert": {
+      "true_events": 19,
+      "detected_events": 19,
+      "uncertain_events": 0,
+      "incorrect_events": 2,
+      "correctly_diagnosed_events": 17,
+      "event_detection_recall": 1.0,
+      "end_to_end_diagnosis_rate": 0.8947368421052632,
+      "per_fault_type": {
+        "F1": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F2": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F3": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 3,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F4": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 3,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F5": {
+          "events": 5,
+          "detected": 5,
+          "correctly_diagnosed": 5,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F6": {
+          "events": 2,
+          "detected": 2,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 0,
+          "missed": 0
+        }
+      },
+      "diagnosis_smoothing_seconds": 0,
+      "diagnosis_update_delay_seconds": 0,
+      "details": [
+        {
+          "run_id": "1a8a498ae388",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3419,
+          "diagnosis_time_s": 3419.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "b096f4763d3f",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3074,
+          "diagnosis_time_s": 3074.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "6a7236f931e1",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3114,
+          "diagnosis_time_s": 3114.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "d3f90b7d03ee",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 5754,
+          "diagnosis_time_s": 5754.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "32ad22a5d1e0",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 2344,
+          "diagnosis_time_s": 2344.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F2",
+          "status": "correct"
+        },
+        {
+          "run_id": "3c3997e68e00",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 2209,
+          "diagnosis_time_s": 2209.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F2",
+          "status": "correct"
+        },
+        {
+          "run_id": "016f1f15ecd9",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 1819,
+          "diagnosis_time_s": 1819.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "5fd062f98f8f",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 4749,
+          "diagnosis_time_s": 4749.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "91c42a357855",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 934,
+          "diagnosis_time_s": 934.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "8b9719dd9845",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1464,
+          "diagnosis_time_s": 1464.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "95f266703bce",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1299,
+          "diagnosis_time_s": 1299.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "ae436d6f8d20",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 599,
+          "diagnosis_time_s": 599.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 769,
+          "diagnosis_time_s": 769.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 1899,
+          "diagnosis_time_s": 1899.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 1684,
+          "diagnosis_time_s": 1684.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 7074,
+          "diagnosis_time_s": 7074.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 3,
+          "true_fault": "F5",
+          "alarm_index": 8114,
+          "diagnosis_time_s": 8114.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "ea128c84ef64",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": 1779,
+          "diagnosis_time_s": 1779.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F6",
+          "status": "correct"
+        },
+        {
+          "run_id": "c3b61d8a7eee",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": 1094,
+          "diagnosis_time_s": 1094.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F6",
+          "status": "correct"
+        }
+      ]
+    },
+    "local_expert_diagnosis_smoothing": {
+      "15": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 5,
+        "correctly_diagnosed_events": 14,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.7368421052631579,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 4,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 15,
+        "diagnosis_update_delay_seconds": 0,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3419.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5754.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2344.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2209.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 1819.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4749.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 934.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1464.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1299.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 599.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 769.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 1899.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1684.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 1779.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1094.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          }
+        ]
+      },
+      "30": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 5,
+        "correctly_diagnosed_events": 14,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.7368421052631579,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 4,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 30,
+        "diagnosis_update_delay_seconds": 0,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3419.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5754.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2344.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2209.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 1819.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4749.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 934.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1464.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1299.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 599.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 769.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 1899.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1684.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 1779.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1094.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          }
+        ]
+      },
+      "60": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 6,
+        "correctly_diagnosed_events": 13,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.6842105263157895,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 4,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 60,
+        "diagnosis_update_delay_seconds": 0,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3419.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5754.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2344.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2209.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 1819.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4749.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 934.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1464.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1299.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 599.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 769.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 1899.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1684.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 1779.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1094.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          }
+        ]
+      },
+      "120": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 6,
+        "correctly_diagnosed_events": 13,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.6842105263157895,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 4,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 120,
+        "diagnosis_update_delay_seconds": 0,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3419.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5754.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2344.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2209.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 1819.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4749.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 934.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1464.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1299.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 599.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 769.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 1899.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1684.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7074.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8114.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 1779.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1094.0,
+            "diagnosis_delay_s": 0.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "incorrect"
+          }
+        ]
+      }
+    },
+    "local_expert_delayed_diagnosis": {
+      "30": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 5,
+        "correctly_diagnosed_events": 14,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.7368421052631579,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 4,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 30,
+        "diagnosis_update_delay_seconds": 30,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3449.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3104.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3144.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5784.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2374.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2239.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 1849.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4779.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 964.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1494.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1329.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 629.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 799.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 1929.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1714.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7104.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8144.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 1809.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1124.0,
+            "diagnosis_delay_s": 30.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          }
+        ]
+      },
+      "60": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 5,
+        "correctly_diagnosed_events": 14,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.7368421052631579,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 4,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 30,
+        "diagnosis_update_delay_seconds": 60,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3479.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3134.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3174.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5814.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2404.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2269.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 1879.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4809.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 994.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1524.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1359.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 659.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 829.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 1959.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1744.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7134.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8174.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 1839.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1154.0,
+            "diagnosis_delay_s": 60.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          }
+        ]
+      },
+      "120": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 4,
+        "correctly_diagnosed_events": 15,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.7894736842105263,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 5,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 30,
+        "diagnosis_update_delay_seconds": 120,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3539.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3194.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3234.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5874.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2464.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2329.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 1939.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4869.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 1054.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1584.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1419.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 719.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 889.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 2019.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1804.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7194.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8234.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 1899.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1214.0,
+            "diagnosis_delay_s": 120.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "incorrect"
+          }
+        ]
+      },
+      "240": {
+        "true_events": 19,
+        "detected_events": 19,
+        "uncertain_events": 0,
+        "incorrect_events": 5,
+        "correctly_diagnosed_events": 14,
+        "event_detection_recall": 1.0,
+        "end_to_end_diagnosis_rate": 0.7368421052631579,
+        "per_fault_type": {
+          "F1": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 2,
+            "incorrect_type": 1,
+            "missed": 0
+          },
+          "F2": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 1,
+            "incorrect_type": 2,
+            "missed": 0
+          },
+          "F3": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F4": {
+            "events": 3,
+            "detected": 3,
+            "correctly_diagnosed": 3,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F5": {
+            "events": 5,
+            "detected": 5,
+            "correctly_diagnosed": 5,
+            "incorrect_type": 0,
+            "missed": 0
+          },
+          "F6": {
+            "events": 2,
+            "detected": 2,
+            "correctly_diagnosed": 0,
+            "incorrect_type": 2,
+            "missed": 0
+          }
+        },
+        "diagnosis_smoothing_seconds": 30,
+        "diagnosis_update_delay_seconds": 240,
+        "details": [
+          {
+            "run_id": "1a8a498ae388",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3419,
+            "diagnosis_time_s": 3659.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "b096f4763d3f",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3074,
+            "diagnosis_time_s": 3314.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "6a7236f931e1",
+            "event_number": 1,
+            "true_fault": "F1",
+            "alarm_index": 3114,
+            "diagnosis_time_s": 3354.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "correct"
+          },
+          {
+            "run_id": "d3f90b7d03ee",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 5754,
+            "diagnosis_time_s": 5994.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "32ad22a5d1e0",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2344,
+            "diagnosis_time_s": 2584.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "correct"
+          },
+          {
+            "run_id": "3c3997e68e00",
+            "event_number": 1,
+            "true_fault": "F2",
+            "alarm_index": 2209,
+            "diagnosis_time_s": 2449.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "016f1f15ecd9",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 1819,
+            "diagnosis_time_s": 2059.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "5fd062f98f8f",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 4749,
+            "diagnosis_time_s": 4989.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "91c42a357855",
+            "event_number": 1,
+            "true_fault": "F3",
+            "alarm_index": 934,
+            "diagnosis_time_s": 1174.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F3",
+            "status": "correct"
+          },
+          {
+            "run_id": "8b9719dd9845",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1464,
+            "diagnosis_time_s": 1704.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "95f266703bce",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 1299,
+            "diagnosis_time_s": 1539.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "ae436d6f8d20",
+            "event_number": 1,
+            "true_fault": "F4",
+            "alarm_index": 599,
+            "diagnosis_time_s": 839.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F4",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 769,
+            "diagnosis_time_s": 1009.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "e1cfe9215d49",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 1899,
+            "diagnosis_time_s": 2139.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 1,
+            "true_fault": "F5",
+            "alarm_index": 1684,
+            "diagnosis_time_s": 1924.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 2,
+            "true_fault": "F5",
+            "alarm_index": 7074,
+            "diagnosis_time_s": 7314.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "d2429c965d0e",
+            "event_number": 3,
+            "true_fault": "F5",
+            "alarm_index": 8114,
+            "diagnosis_time_s": 8354.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F5",
+            "status": "correct"
+          },
+          {
+            "run_id": "ea128c84ef64",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1779,
+            "diagnosis_time_s": 2019.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F1",
+            "status": "incorrect"
+          },
+          {
+            "run_id": "c3b61d8a7eee",
+            "event_number": 1,
+            "true_fault": "F6",
+            "alarm_index": 1094,
+            "diagnosis_time_s": 1334.0,
+            "diagnosis_delay_s": 240.0,
+            "diagnosis_update_available": true,
+            "diagnosis": "F2",
+            "status": "incorrect"
+          }
+        ]
+      }
+    },
+    "agent": {
+      "true_events": 19,
+      "detected_events": 19,
+      "uncertain_events": 2,
+      "incorrect_events": 2,
+      "correctly_diagnosed_events": 15,
+      "event_detection_recall": 1.0,
+      "end_to_end_diagnosis_rate": 0.7894736842105263,
+      "per_fault_type": {
+        "F1": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F2": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 1,
+          "incorrect_type": 1,
+          "missed": 0
+        },
+        "F3": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F4": {
+          "events": 3,
+          "detected": 3,
+          "correctly_diagnosed": 3,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F5": {
+          "events": 5,
+          "detected": 5,
+          "correctly_diagnosed": 5,
+          "incorrect_type": 0,
+          "missed": 0
+        },
+        "F6": {
+          "events": 2,
+          "detected": 2,
+          "correctly_diagnosed": 2,
+          "incorrect_type": 0,
+          "missed": 0
+        }
+      },
+      "diagnosis_smoothing_seconds": 0,
+      "diagnosis_update_delay_seconds": 0,
+      "details": [
+        {
+          "run_id": "1a8a498ae388",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3419,
+          "diagnosis_time_s": 3419.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "b096f4763d3f",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3074,
+          "diagnosis_time_s": 3074.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "6a7236f931e1",
+          "event_number": 1,
+          "true_fault": "F1",
+          "alarm_index": 3114,
+          "diagnosis_time_s": 3114.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F1",
+          "status": "correct"
+        },
+        {
+          "run_id": "d3f90b7d03ee",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 5754,
+          "diagnosis_time_s": 5754.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "incorrect"
+        },
+        {
+          "run_id": "32ad22a5d1e0",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 2344,
+          "diagnosis_time_s": 2344.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F2",
+          "status": "correct"
+        },
+        {
+          "run_id": "3c3997e68e00",
+          "event_number": 1,
+          "true_fault": "F2",
+          "alarm_index": 1859,
+          "diagnosis_time_s": 1859.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "待确认",
+          "status": "uncertain"
+        },
+        {
+          "run_id": "016f1f15ecd9",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 1494,
+          "diagnosis_time_s": 1494.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "5fd062f98f8f",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 3109,
+          "diagnosis_time_s": 3109.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "待确认",
+          "status": "uncertain"
+        },
+        {
+          "run_id": "91c42a357855",
+          "event_number": 1,
+          "true_fault": "F3",
+          "alarm_index": 639,
+          "diagnosis_time_s": 639.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F3",
+          "status": "correct"
+        },
+        {
+          "run_id": "8b9719dd9845",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1464,
+          "diagnosis_time_s": 1464.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "95f266703bce",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 1299,
+          "diagnosis_time_s": 1299.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "ae436d6f8d20",
+          "event_number": 1,
+          "true_fault": "F4",
+          "alarm_index": 599,
+          "diagnosis_time_s": 599.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F4",
+          "status": "correct"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 769,
+          "diagnosis_time_s": 769.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "e1cfe9215d49",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 1899,
+          "diagnosis_time_s": 1899.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 1,
+          "true_fault": "F5",
+          "alarm_index": 1684,
+          "diagnosis_time_s": 1684.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 2,
+          "true_fault": "F5",
+          "alarm_index": 7074,
+          "diagnosis_time_s": 7074.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "d2429c965d0e",
+          "event_number": 3,
+          "true_fault": "F5",
+          "alarm_index": 8114,
+          "diagnosis_time_s": 8114.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F5",
+          "status": "correct"
+        },
+        {
+          "run_id": "ea128c84ef64",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": 1779,
+          "diagnosis_time_s": 1779.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F6",
+          "status": "correct"
+        },
+        {
+          "run_id": "c3b61d8a7eee",
+          "event_number": 1,
+          "true_fault": "F6",
+          "alarm_index": 1094,
+          "diagnosis_time_s": 1094.0,
+          "diagnosis_delay_s": 0.0,
+          "diagnosis_update_available": true,
+          "diagnosis": "F6",
+          "status": "correct"
+        }
+      ]
+    }
+  }
+}

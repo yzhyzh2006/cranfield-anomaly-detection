@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from cranfield_agent.tools import EvidenceTools
+from cranfield_agent.replay import evaluate
 from src.agent_replay import (
     AlarmDiagnosis,
     build_case,
@@ -28,8 +29,26 @@ from src.agent_replay import (
     validate_runtime_version,
     reviewed_episode_ids_from_logs,
     review_signature,
+    replay_saved_log,
+    saved_alarm_policy,
 )
 from cranfield_agent.agent import ToolCallingAgent
+
+
+class SavedAlarmPolicyTests(unittest.TestCase):
+    def test_legacy_summary_recovers_two_window_settings_from_saved_metrics(self):
+        rows = [
+            {"run_id": "r1", "window_end_s": i * 5, "truth": int(i in (1, 2)),
+             "fixed_anomaly": i in (1, 2), "agent_anomaly": i in (1, 2)}
+            for i in range(4)
+        ]
+        summary = {"metrics": evaluate(rows)}
+        policy, source = saved_alarm_policy(summary, rows)
+        self.assertEqual(policy["negative_windows_to_clear"], 2)
+        self.assertEqual(source, "legacy_v8_default_verified")
+        summary["metrics"]["event"]["agent"]["alarm_events"] += 1
+        with self.assertRaisesRegex(ValueError, "do not match"):
+            saved_alarm_policy(summary, rows)
 
 
 class ExistingProjectAdapterTests(unittest.TestCase):
@@ -337,6 +356,14 @@ class ExistingProjectAdapterTests(unittest.TestCase):
             self.assertEqual(again["api_episodes_reused"], resumed["candidate_episodes"])
             for field in ("metrics", "event_diagnosis", "paired_api_review"):
                 self.assertEqual(again[field], resumed[field])
+            with tempfile.TemporaryDirectory() as cached_dir, \
+                    patch.dict(os.environ, {"DEEPSEEK_API_KEY": "", "OPENAI_API_KEY": ""}), \
+                    patch("src.agent_replay.ToolCallingAgent",
+                          side_effect=AssertionError("Saved replay must not create an API client")):
+                cached = replay_saved_log(Path(directory) / "windows.jsonl", Path(cached_dir))
+                self.assertEqual(cached["cached_replay"]["new_api_requests"], 0)
+                self.assertEqual(cached["metrics"], again["metrics"])
+                self.assertEqual(cached["event_diagnosis"], again["event_diagnosis"])
         self.assertEqual(summary["api_windows_attempted"], 5)
         self.assertEqual(summary["api_episodes_attempted"], 5)
         self.assertEqual(len(first_cases), 5)

@@ -221,6 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Agent replay traces can be large and may contain external model responses.
-outputs/agent/

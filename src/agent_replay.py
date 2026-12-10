@@ -24,7 +24,7 @@ if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
 
 from cranfield_agent.agent import PROMPT_VERSION, ToolCallingAgent, fixed_rule
-from cranfield_agent.replay import evaluate
+from cranfield_agent.replay import alarm_starts as replay_alarm_starts, evaluate, load_annotations
 from src.operating_state import score_operating_states
 
 
@@ -514,33 +514,8 @@ def build_case(key, record, history, candidate_map, pca_evidence, raw_runs, chan
 
 
 def alarm_starts(rows, prediction_key, clear_windows=2):
-    active = False
-    positive_streak = negative_streak = 0
-    previous_time = None
-    for row in sorted(rows, key=lambda item: item["end_index"]):
-        now = row.get("window_end_s", row["end_index"])
-        if previous_time is not None and now - previous_time != 5:
-            active = False
-            positive_streak = negative_streak = 0
-        previous_time = now
-        positive = bool(row[prediction_key])
-        if prediction_key == "agent_anomaly" and row.get("agent_direct_alarm") and not active:
-            active = True
-            positive_streak = negative_streak = 0
-            yield row
-            continue
-        if not active:
-            positive_streak = positive_streak + 1 if positive else 0
-            if positive_streak >= 2:
-                active = True
-                yield row
-                negative_streak = 0
-        else:
-            negative_streak = negative_streak + 1 if not positive else 0
-            if negative_streak >= clear_windows:
-                active = False
-                positive_streak = 0
-                negative_streak = 0
+    direct_key = "agent_direct_alarm" if prediction_key == "agent_anomaly" else None
+    return replay_alarm_starts(rows, prediction_key, clear_windows, direct_alarm_key=direct_key)
 
 
 class AlarmDiagnosis:
@@ -582,22 +557,16 @@ class AlarmDiagnosis:
         return None
 
 
-def diagnosis_summary(rows, events_path, prediction_key, fault_key, consensus_seconds=0,
+def diagnosis_summary(rows, events, prediction_key, fault_key, consensus_seconds=0,
                       diagnosis_delay_seconds=0, use_followup=False, alarm_clear_windows=2):
-    events = defaultdict(list)
-    for event in csv_rows(events_path):
-        events[event["run_id"]].append({
-            "fault_class": int(event["fault_case"]),
-            "start_index": int(event["start_index"]),
-            "end_index_exclusive": int(event["end_index_exclusive"]),
-            "event_number": int(event["event_number"]),
-        })
     by_run = defaultdict(list)
     for row in rows:
         by_run[row["run_id"]].append(row)
     details = []
     for run_id, intervals in events.items():
-        alarms = list(alarm_starts(by_run.get(run_id, []), prediction_key, alarm_clear_windows))
+        if run_id not in by_run:
+            continue
+        alarms = list(alarm_starts(by_run[run_id], prediction_key, alarm_clear_windows))
         for event in intervals:
             alarm = next((row for row in alarms if event["start_index"] <= row["end_index"] < event["end_index_exclusive"]), None)
             diagnosis = alarm.get(fault_key) if alarm else None
@@ -632,7 +601,7 @@ def diagnosis_summary(rows, events_path, prediction_key, fault_key, consensus_se
                     diagnosis = max(averaged, key=averaged.get)
             elif diagnosis_at is not None and not use_followup:
                 diagnosis = diagnosis_at.get(fault_key)
-            expected = f"F{event['fault_class']}"
+            expected = f"F{event['fault_case']}"
             status = "missed" if alarm is None else ("uncertain" if diagnosis not in {f"F{i}" for i in range(1, 7)} else ("correct" if diagnosis == expected else "incorrect"))
             details.append({
                 "run_id": run_id, "event_number": event["event_number"], "true_fault": expected,
@@ -827,6 +796,130 @@ def review_signature(config, key, case):
     inputs = {k: v for k, v in case.items() if k not in ("truth", "fault_class")}
     payload = json.dumps([config, key, canonical(inputs)], sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def prepared_replay_metrics(rows, alarm_clear_windows, sample_rate):
+    events = load_annotations(PREPARED_DIR / "events.csv")
+    normal_samples = {
+        row["run_id"]: int(row["normal_samples"])
+        for row in csv_rows(PREPARED_DIR / "runs.csv")
+    }
+    evaluation = {
+        "stride_s": 5.0, "alarm_clear_windows": alarm_clear_windows,
+        "annotations": events, "normal_samples": normal_samples, "sample_rate_hz": sample_rate,
+    }
+    local_rows = [
+        {**row, "agent_direct_alarm": False, "agent_anomaly": row["local_expert_anomaly"]}
+        for row in rows
+    ]
+
+    def diagnosis(prediction_key, fault_key, **options):
+        return diagnosis_summary(
+            rows, events, prediction_key, fault_key,
+            alarm_clear_windows=alarm_clear_windows, **options,
+        )
+
+    return {
+        "event_evaluation": {
+            "source": "prepared/events.csv and prepared/runs.csv",
+            "interval_convention": "[start_index, end_index_exclusive)",
+            "normal_exposure": "normal sample counts for all replayed runs",
+        },
+        "metrics": evaluate(rows, **evaluation),
+        "local_expert_metrics": evaluate(local_rows, **evaluation),
+        "event_diagnosis": {
+            "agent_with_followup": diagnosis("agent_anomaly", "agent_fault_type", use_followup=True),
+            "fixed_rule": diagnosis("fixed_anomaly", "fixed_fault_type"),
+            "local_expert": diagnosis("local_expert_anomaly", "local_expert_fault_type"),
+            "local_expert_diagnosis_smoothing": {
+                str(seconds): diagnosis("local_expert_anomaly", "local_expert_fault_type",
+                                        consensus_seconds=seconds)
+                for seconds in (15, 30, 60, 120)
+            },
+            "local_expert_delayed_diagnosis": {
+                str(seconds): diagnosis(
+                    "local_expert_anomaly", "local_expert_fault_type",
+                    consensus_seconds=30, diagnosis_delay_seconds=seconds,
+                )
+                for seconds in (30, 60, 120, 240)
+            },
+            "agent": diagnosis("agent_anomaly", "agent_fault_type"),
+        },
+    }
+
+
+def write_replay_summary(output_dir, summary):
+    event_path = output_dir / "event_diagnoses.json"
+    event_path.write_text(json.dumps(summary["event_diagnosis"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary_path = output_dir / "summary.json"
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def saved_alarm_policy(summary, rows):
+    policy = summary.get("alarm_policy")
+    if policy is not None:
+        return policy, "recorded"
+
+    # The original v8 exporter used two windows but did not save the alarm policy.
+    policy = {
+        "positive_windows_to_open": 2, "negative_windows_to_clear": 2,
+        "window_stride_seconds": 5,
+    }
+    historical = summary.get("metrics", {}).get("event", {})
+    reproduced = evaluate(rows)["event"]
+    fields = ("alarm_events", "matched_events", "false_alarm_events", "median_detection_delay_s")
+    if any(
+        field not in historical.get(branch, {}) or historical[branch][field] != metrics[field]
+        for branch, metrics in reproduced.items() for field in fields
+    ):
+        raise ValueError("Legacy summary has no alarm_policy and its saved metrics do not match the two-window v8 defaults")
+    return policy, "legacy_v8_default_verified"
+
+
+def replay_saved_log(log_path, output_dir):
+    """Re-evaluate a completed replay at its recorded alarm settings without API access."""
+    if output_dir.resolve() == log_path.parent.resolve():
+        raise ValueError("Use a separate --output-dir for saved-log evaluation")
+    with (log_path.parent / "summary.json").open(encoding="utf-8-sig") as stream:
+        original = json.load(stream)
+    records = load_detector_rows()
+    rows = []
+    with log_path.open(encoding="utf-8-sig") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            saved = json.loads(line)
+            key = key_from_row(saved)
+            record = records.pop(key, None)
+            if record is None:
+                raise ValueError(f"Saved log has an extra or duplicate window: {key}")
+            if any(saved[field] != record[field] for field in ("window_end_s", "scores", "thresholds")):
+                raise ValueError(f"Saved log does not match current detector scores and thresholds: {key}")
+            # Ground truth comes from the current prepared exports, including for shared logs.
+            saved["truth"] = record["truth"]
+            saved["fault_class"] = record["fault_class"]
+            rows.append(saved)
+    if records or len(rows) != original["n_windows"]:
+        raise ValueError("Saved log is incomplete or does not match the current detector windows")
+
+    policy, policy_source = saved_alarm_policy(original, rows)
+    clear_windows = int(policy["negative_windows_to_clear"])
+    with (PREPARED_DIR / "splits.json").open(encoding="utf-8") as stream:
+        sample_rate = json.load(stream)["sample_rate_hz"]
+    # Preserve run metadata separately so historical API usage is not charged to this command.
+    summary = {
+        "cached_replay": {
+            "source_log": str(log_path), "new_api_requests": 0,
+            "alarm_policy_source": policy_source,
+            "source_api_usage": original.get("token_usage"),
+            "source_successful_api_episodes": original.get("api_episodes_successful_in_metrics"),
+        },
+        "n_windows": len(rows), "alarm_policy": policy,
+        **prepared_replay_metrics(rows, clear_windows, sample_rate),
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_replay_summary(output_dir, summary)
+    return summary
 
 
 def run_replay(*, feature_set="stats", offline=False, api_window_budget=0, review_quantile=0.95,
@@ -1210,44 +1303,11 @@ def run_replay(*, feature_set="stats", offline=False, api_window_budget=0, revie
         "budgeted_subset_evaluation": subset_evaluation,
         "episode_subset_evaluation": episode_subset_metrics(compact),
         "api_mode": not offline and attempts + reused > 0,
-        "metrics": evaluate(compact, stride_s=5.0, alarm_clear_windows=alarm_clear_windows),
-        "local_expert_metrics": evaluate([
-            {**row, "agent_direct_alarm": False, "agent_anomaly": row["local_expert_anomaly"]}
-            for row in compact], stride_s=5.0, alarm_clear_windows=alarm_clear_windows),
-        "event_diagnosis": {
-            "agent_with_followup": diagnosis_summary(compact, PREPARED_DIR / "events.csv", "agent_anomaly",
-                                                      "agent_fault_type", use_followup=True,
-                                                      alarm_clear_windows=alarm_clear_windows),
-            "fixed_rule": diagnosis_summary(compact, PREPARED_DIR / "events.csv", "fixed_anomaly", "fixed_fault_type",
-                                             alarm_clear_windows=alarm_clear_windows),
-            "local_expert": diagnosis_summary(compact, PREPARED_DIR / "events.csv", "local_expert_anomaly", "local_expert_fault_type",
-                                               alarm_clear_windows=alarm_clear_windows),
-            "local_expert_diagnosis_smoothing": {
-                str(seconds): diagnosis_summary(
-                    compact, PREPARED_DIR / "events.csv", "local_expert_anomaly",
-                    "local_expert_fault_type", consensus_seconds=seconds,
-                    alarm_clear_windows=alarm_clear_windows
-                )
-                for seconds in (15, 30, 60, 120)
-            },
-            "local_expert_delayed_diagnosis": {
-                str(seconds): diagnosis_summary(
-                    compact, PREPARED_DIR / "events.csv", "local_expert_anomaly",
-                    "local_expert_fault_type", consensus_seconds=30,
-                    diagnosis_delay_seconds=seconds, alarm_clear_windows=alarm_clear_windows
-                )
-                for seconds in (30, 60, 120, 240)
-            },
-            "agent": diagnosis_summary(compact, PREPARED_DIR / "events.csv", "agent_anomaly",
-                                       "agent_fault_type", alarm_clear_windows=alarm_clear_windows),
-        },
+        **prepared_replay_metrics(compact, alarm_clear_windows, sample_rate),
         "windows_log": str(log_path),
     }
     # Rewrite event-level diagnosis log alongside the summary for the report.
-    event_path = output_dir / "event_diagnoses.json"
-    event_path.write_text(json.dumps(summary["event_diagnosis"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    summary_path = output_dir / "summary.json"
-    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_replay_summary(output_dir, summary)
     return summary
 
 
@@ -1261,7 +1321,6 @@ def main():
     parser.add_argument("--disable-pressure-gate", action="store_true",
                         help="Ablation: disable the fold-trained PT417 supplementary alarm")
     parser.add_argument("--alarm-clear-windows", type=int, choices=(2, 4, 6, 12, 18, 24, 36),
-                        default=2,
                         help="Consecutive negative windows required to close an alert (default 2)")
     parser.add_argument("--llm-min-review-votes", type=int, choices=(1, 2, 3), default=1,
                         help="Minimum detector review votes for a direct LLM alarm when local policy is negative")
@@ -1276,6 +1335,8 @@ def main():
                         help="Exclude API-reviewed episode IDs in a previous windows.jsonl; read before archiving outputs")
     parser.add_argument("--all-unreviewed", action="store_true",
                         help="Call the LLM once for every candidate episode not successfully reviewed in current/history logs")
+    parser.add_argument("--replay-log", type=Path,
+                        help="Recompute metrics from a completed windows.jsonl and its adjacent summary.json; no API")
     args = parser.parse_args()
     if args.api_episode_budget < 0:
         parser.error("--api-episode-budget must be non-negative")
@@ -1285,20 +1346,29 @@ def main():
         parser.error("--offline and --all-unreviewed cannot be combined")
     if args.all_unreviewed and args.api_episode_budget:
         parser.error("--all-unreviewed cannot be combined with an explicit --api-episode-budget")
+    if args.replay_log and (args.offline or args.api_episode_budget or args.all_unreviewed
+                            or args.exclude_reviewed_log or args.alarm_clear_windows is not None
+                            or args.local_policy != "balanced" or args.review_quantile != 0.95
+                            or args.enable_auxiliary_f6 or args.disable_pressure_gate
+                            or args.llm_min_review_votes != 1):
+        parser.error("--replay-log uses the recorded choices and cannot change review or alarm settings")
     if not 0.90 <= args.review_quantile < 0.99:
         parser.error("--review-quantile must be in [0.90, 0.99)")
     try:
-        summary = run_replay(feature_set=args.feature_set, offline=args.offline,
-                             api_window_budget=args.api_episode_budget, review_quantile=args.review_quantile,
-                             allow_version_mismatch=args.allow_version_mismatch,
-                             exclude_reviewed_log=args.exclude_reviewed_log,
-                             all_unreviewed=args.all_unreviewed,
-                             local_policy=args.local_policy,
-                             enable_auxiliary_f6=args.enable_auxiliary_f6,
-                             use_pressure_gate=not args.disable_pressure_gate,
-                             alarm_clear_windows=args.alarm_clear_windows,
-                             llm_min_review_votes=args.llm_min_review_votes,
-                             output_dir=args.output_dir)
+        if args.replay_log:
+            target = args.output_dir if args.output_dir != OUTPUT_DIR else OUTPUT_DIR.parent / "cached"
+            summary = replay_saved_log(args.replay_log, target)
+        else:
+            summary = run_replay(
+                feature_set=args.feature_set, offline=args.offline,
+                api_window_budget=args.api_episode_budget, review_quantile=args.review_quantile,
+                allow_version_mismatch=args.allow_version_mismatch,
+                exclude_reviewed_log=args.exclude_reviewed_log, all_unreviewed=args.all_unreviewed,
+                local_policy=args.local_policy, enable_auxiliary_f6=args.enable_auxiliary_f6,
+                use_pressure_gate=not args.disable_pressure_gate,
+                alarm_clear_windows=args.alarm_clear_windows or 2,
+                llm_min_review_votes=args.llm_min_review_votes, output_dir=args.output_dir,
+            )
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(status=1, message=f"Agent replay failed: {error}\n")
     print(json.dumps({key: value for key, value in summary.items() if key not in ("metrics", "event_diagnosis")}, ensure_ascii=False, indent=2))

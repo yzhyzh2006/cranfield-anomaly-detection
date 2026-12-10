@@ -1,4 +1,5 @@
 import json
+import os
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -66,6 +67,10 @@ class EvidenceToolsTests(unittest.TestCase):
 
 
 class AgentTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch("urllib.request.urlopen",
+                                side_effect=AssertionError("Unexpected external HTTP in unit test")))
+
     def test_invalid_key_stops_replay_without_local_success(self):
         error = HTTPError("https://example.invalid", 401, "unauthorized", {}, None)
         with patch("urllib.request.urlopen", side_effect=error) as post:
@@ -122,9 +127,31 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(result["fault_type"], "F3")
 
     def test_missing_credentials_returns_baseline_and_records_fallback(self):
-        result = ToolCallingAgent(api_key="", model="").run(load_case())
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "", "OPENAI_API_KEY": ""}):
+            result = ToolCallingAgent().run(load_case())
         self.assertEqual(result["decision"], "异常确认")
         self.assertIn("DEEPSEEK_API_KEY", result["fallback_reason"])
+
+    def test_explicit_empty_credentials_do_not_inherit_environment(self):
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-environment-key"}):
+            result = ToolCallingAgent(api_key="").run(load_case())
+        self.assertIn("DEEPSEEK_API_KEY", result["fallback_reason"])
+
+    def test_annotated_boundaries_include_mixed_onset_and_exclude_recovery(self):
+        rows = [
+            {"run_id": "r", "window_end_s": t, "truth": 1 if t in (10, 15) else -1,
+             "fixed_anomaly": False, "agent_anomaly": t in (5, 20, 35),
+             "agent_direct_alarm": t in (5, 20, 35)}
+            for t in range(0, 36, 5)
+        ]
+        events = {"r": [{"start_index": 3, "end_index_exclusive": 20,
+                         "recovery_end_index_exclusive": 23}]}
+        event = evaluate(rows, annotations=events, normal_samples={"r": 20})["event"]["agent"]
+        self.assertEqual(event["matched_events"], 1)
+        self.assertEqual(event["median_detection_delay_s"], 2)
+        self.assertEqual(event["unmatched_unknown_windows"], 1)
+        self.assertEqual(event["false_alarm_events"], 1)
+        self.assertAlmostEqual(event["false_alarms_per_normal_hour"], 180)
 
     def test_model_output_must_cite_actual_tool_evidence(self):
         tools = EvidenceTools(load_case())

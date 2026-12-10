@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+from math import inf, nextafter
 from statistics import median
 from collections import defaultdict
 from pathlib import Path
@@ -30,109 +32,138 @@ def _window_metrics(rows: list[dict[str, Any]], prediction_key: str) -> dict[str
     }
 
 
-def _event_metrics(
-    rows: list[dict[str, Any]], prediction_key: str, stride_s: float = 5.0,
-    direct_alarm_key: str | None = None,
-    alarm_clear_windows: int = 2,
-) -> dict[str, Any]:
-    by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for row in rows:
-        by_run[str(row["run_id"])].append(row)
-    true_events: list[tuple[str, float, float]] = []
-    alarm_events: list[tuple[str, float]] = []
-    normal_seconds = 0.0
-    for run_id, run in by_run.items():
-        run.sort(key=lambda r: float(r["window_end_s"]))
-        normal_seconds += sum(1 for r in run if r.get("truth") == 0) * stride_s
+def load_annotations(path):
+    events = defaultdict(list)
+    with Path(path).open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            event = {key: int(row[key]) for key in (
+                "fault_case", "event_number", "start_index", "end_index_exclusive",
+            )}
+            event["recovery_end_index_exclusive"] = int(
+                row.get("recovery_end_index_exclusive") or event["end_index_exclusive"]
+            )
+            events[row["run_id"]].append(event)
+    for run_id, intervals in events.items():
+        intervals.sort(key=lambda event: event["start_index"])
+        previous_end = 0
+        for event in intervals:
+            start = event["start_index"]
+            end = event["end_index_exclusive"]
+            recovery = event["recovery_end_index_exclusive"]
+            if not previous_end <= start < end <= recovery:
+                raise ValueError(f"{run_id}: invalid or overlapping annotated intervals")
+            previous_end = recovery
+    return events
 
-        # Unknown/mixed-label windows are skipped, preserving event continuity;
-        # an explicitly normal window closes the true event.
-        event_start = event_end = None
-        for row in run:
-            truth = row.get("truth")
-            time_s = float(row["window_end_s"])
-            if truth == 1:
-                if event_start is None:
-                    event_start = time_s
-                event_end = time_s
-            elif truth == 0 and event_start is not None:
-                true_events.append((run_id, event_start, event_end))
-                event_start = event_end = None
-        if event_start is not None:
-            true_events.append((run_id, event_start, event_end))
 
-        active = False
-        positive_streak = negative_streak = 0
-        previous_time = None
-        for row in run:
-            positive = bool(row[prediction_key])
-            time_s = float(row["window_end_s"])
-            if previous_time is not None and time_s - previous_time != stride_s:
+def alarm_starts(rows, prediction_key, clear_windows=2, *, stride_s=5.0, direct_alarm_key=None):
+    def time_of(row):
+        return float(row["window_end_s"] if "window_end_s" in row else row["end_index"])
+
+    active = False
+    positive_streak = negative_streak = 0
+    previous_time = None
+    for row in sorted(rows, key=time_of):
+        positive = bool(row[prediction_key])
+        time_s = time_of(row)
+        if previous_time is not None and time_s - previous_time != stride_s:
+            active = False
+            positive_streak = negative_streak = 0
+        previous_time = time_s
+        if direct_alarm_key and row.get(direct_alarm_key) and not active:
+            active = True
+            yield row
+            positive_streak = negative_streak = 0
+            continue
+        if not active:
+            positive_streak = positive_streak + 1 if positive else 0
+            if positive_streak >= 2:
+                active = True
+                yield row
+                negative_streak = 0
+        else:
+            negative_streak = negative_streak + 1 if not positive else 0
+            if negative_streak >= clear_windows:
                 active = False
                 positive_streak = negative_streak = 0
-            previous_time = time_s
-            if direct_alarm_key and row.get(direct_alarm_key) and not active:
-                active = True
-                alarm_events.append((run_id, time_s))
-                positive_streak = 0
-                negative_streak = 0
-                continue
-            if not active:
-                positive_streak = positive_streak + 1 if positive else 0
-                if positive_streak >= 2:
-                    active = True
-                    alarm_events.append((run_id, time_s))
-                    negative_streak = 0
-            else:
-                negative_streak = negative_streak + 1 if not positive else 0
-                if negative_streak >= alarm_clear_windows:
-                    active = False
-                    positive_streak = 0
-                    negative_streak = 0
 
-    unmatched = set(range(len(true_events)))
-    matched = set()
+
+def _events_from_windows(run):
+    # Standalone JSONL inputs can omit original sample-level annotations.
+    start = end = None
+    for row in run:
+        time_s = float(row["window_end_s"])
+        if row.get("truth") == 1:
+            start = time_s if start is None else start
+            end = nextafter(time_s, inf)
+        elif row.get("truth") == 0 and start is not None:
+            yield start, end, end
+            start = end = None
+    if start is not None:
+        yield start, end, end
+
+
+def _event_metrics(rows, prediction_key, stride_s, direct_alarm_key, alarm_clear_windows,
+                   annotations=None, normal_samples=None, sample_rate_hz=1):
+    by_run = defaultdict(list)
+    for row in rows:
+        by_run[str(row["run_id"])].append(row)
+
+    true_event_count = alarm_count = 0
+    normal_seconds = 0.0
     matched_delays: list[float] = []
-    false_alarms = 0
-    duplicate_alarms = 0
-    uncertain_alarms = 0
-    truth_by_time = {
-        (str(r["run_id"]), float(r["window_end_s"])): r.get("truth") for r in rows
-    }
-    for run_id, alarm_time in alarm_events:
-        containing_event = next((
-            idx for idx, event in enumerate(true_events)
-            if event[0] == run_id and event[1] <= alarm_time <= event[2]
-        ), None)
-        if containing_event is None:
-            if truth_by_time.get((run_id, alarm_time)) == -1:
+    false_alarms = duplicate_alarms = uncertain_alarms = 0
+    for run_id, run in by_run.items():
+        run.sort(key=lambda row: float(row["window_end_s"]))
+        normal_seconds += (
+            normal_samples[run_id] / sample_rate_hz if normal_samples is not None
+            else sum(row.get("truth") == 0 for row in run) * stride_s
+        )
+        if annotations is None:
+            intervals = list(_events_from_windows(run))
+        else:
+            intervals = [
+                (event["start_index"] / sample_rate_hz,
+                 event["end_index_exclusive"] / sample_rate_hz,
+                 event["recovery_end_index_exclusive"] / sample_rate_hz)
+                for event in annotations.get(run_id, ())
+            ]
+        true_event_count += len(intervals)
+        matched = set()
+        for alarm in alarm_starts(run, prediction_key, alarm_clear_windows,
+                                  stride_s=stride_s, direct_alarm_key=direct_alarm_key):
+            alarm_count += 1
+            time_s = float(alarm["window_end_s"])
+            interval = next((index for index, (start, end, _) in enumerate(intervals)
+                             if start <= time_s < end), None)
+            if interval is not None:
+                if interval in matched:
+                    duplicate_alarms += 1
+                else:
+                    matched.add(interval)
+                    matched_delays.append(time_s - intervals[interval][0])
+            elif annotations is not None and any(end <= time_s < recovery
+                                                for _, end, recovery in intervals):
+                uncertain_alarms += 1
+            elif annotations is None and alarm.get("truth") == -1:
                 uncertain_alarms += 1
             else:
                 false_alarms += 1
-        elif containing_event in matched:
-            # Re-alerts inside an already detected incident are duplicates, not
-            # independent false alarms against normal operation.
-            duplicate_alarms += 1
-        else:
-            _, start, _ = true_events[containing_event]
-            unmatched.remove(containing_event)
-            matched.add(containing_event)
-            matched_delays.append(alarm_time - start)
+    hits = len(matched_delays)
     return {
-        "true_events": len(true_events),
-        "alarm_events": len(alarm_events),
-        "matched_events": len(matched_delays),
+        "true_events": true_event_count,
+        "alarm_events": alarm_count,
+        "matched_events": hits,
         "false_alarm_events": false_alarms,
         "duplicate_alert_events": duplicate_alarms,
         "unmatched_unknown_windows": uncertain_alarms,
-        "missed_events": len(unmatched),
-        "event_precision": len(matched_delays) / (len(alarm_events) - uncertain_alarms) if len(alarm_events) > uncertain_alarms else 0.0,
-        "event_precision_including_unknown": len(matched_delays) / len(alarm_events) if alarm_events else 0.0,
+        "missed_events": true_event_count - hits,
+        "event_precision": hits / (alarm_count - uncertain_alarms) if alarm_count > uncertain_alarms else 0.0,
+        "event_precision_including_unknown": hits / alarm_count if alarm_count else 0.0,
         "event_precision_after_in_event_dedup": (
-            len(matched_delays) / (len(matched_delays) + false_alarms)
-            if matched_delays or false_alarms else 0.0
+            hits / (hits + false_alarms) if hits or false_alarms else 0.0
         ),
-        "event_recall": len(matched_delays) / len(true_events) if true_events else None,
+        "event_recall": hits / true_event_count if true_event_count else None,
         "median_detection_delay_s": median(matched_delays) if matched_delays else None,
         "false_alarms_per_normal_hour": false_alarms / (normal_seconds / 3600) if normal_seconds else None,
         "normal_hours_evaluated": normal_seconds / 3600,
@@ -140,7 +171,8 @@ def _event_metrics(
 
 
 def evaluate(rows: list[dict[str, Any]], stride_s: float = 5.0,
-             alarm_clear_windows: int = 2) -> dict[str, Any]:
+             alarm_clear_windows: int = 2, *, annotations=None, normal_samples=None,
+             sample_rate_hz: float = 1) -> dict[str, Any]:
     evaluated = [row for row in rows if row.get("truth") in (0, 1)]
     return {
         "window": {
@@ -148,11 +180,10 @@ def evaluate(rows: list[dict[str, Any]], stride_s: float = 5.0,
             "agent": _window_metrics(evaluated, "agent_anomaly"),
         },
         "event": {
-            "fixed_rule": _event_metrics(rows, "fixed_anomaly", stride_s,
-                                         alarm_clear_windows=alarm_clear_windows),
-            "agent": _event_metrics(rows, "agent_anomaly", stride_s,
-                                    direct_alarm_key="agent_direct_alarm",
-                                    alarm_clear_windows=alarm_clear_windows),
+            "fixed_rule": _event_metrics(rows, "fixed_anomaly", stride_s, None, alarm_clear_windows,
+                                         annotations, normal_samples, sample_rate_hz),
+            "agent": _event_metrics(rows, "agent_anomaly", stride_s, "agent_direct_alarm",
+                                    alarm_clear_windows, annotations, normal_samples, sample_rate_hz),
         },
     }
 
