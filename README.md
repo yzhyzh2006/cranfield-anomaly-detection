@@ -136,6 +136,8 @@ python src/models/random_forest.py --feature-set last
 
 基础实验跑完后可做离线回放。若要复评已保存的结果，请把同一次运行的 `windows.jsonl` 和 `summary.json` 放在同一目录。离线回放和日志复评均无需 API Key。
 
+报告第 5.2 节和图 5-3 采用[离线复算结果](outputs/agent/cached/summary.json)，事件指标按原始故障与恢复区间计算。[原始回放目录](outputs/agent/v8-smoke/)保存同一次运行的 `windows.jsonl` 和 `summary.json`，供离线复算使用。
+
 ```powershell
 python src/agent_replay.py --offline --output-dir outputs/agent/offline
 
